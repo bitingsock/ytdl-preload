@@ -249,23 +249,26 @@ end)
 --end ytdl_hook
 
 local function addOPTS(old, fdrop)
-	for i=1,99 do
-		local opt = mp.get_opt(mp.get_script_name().."-ytdl_opt"..i)
+	for i = 1, 99 do
+		local opt = mp.get_opt(mp.get_script_name() .. "-ytdl_opt" .. i)
 		if opt ~= nil then
-			additionalOpts["ytdl_opt"..i] = opt
+			additionalOpts["ytdl_opt" .. i] = opt
 		end
 	end
-	for k, v in pairs(additionalOpts) do
-		if string.find(v, "%s") then
-			for l, w in string.gmatch(v, "([-%w]+) (.+)") do
-				if fdrop==false or (fdrop==true and l~="-f" and l~="--format") then
-					table.insert(old, l)
-					w = string.gsub(w,'"','')
-					table.insert(old, w)
+	for i = 1, 99 do
+		local v = additionalOpts["ytdl_opt" .. i]
+		if v and v ~= "" then
+			if string.find(v, "%s") then
+				for l, w in string.gmatch(v, "([-%w]+) (.+)") do
+					if fdrop == false or (fdrop == true and l ~= "-f" and l ~= "--format") then
+						table.insert(old, l)
+						w = string.gsub(w, '"', '')
+						table.insert(old, w)
+					end
 				end
+			else
+				table.insert(old, v)
 			end
-		else
-			table.insert(old, v)
 		end
 	end
 	return old

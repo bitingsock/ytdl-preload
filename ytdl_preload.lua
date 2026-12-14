@@ -20,7 +20,8 @@ local options = require("mp.options")
 local opts = {
 	temp = platform_is_windows and os.getenv("TEMP") or "/tmp",
 	format = mp.get_property("ytdl-format"),
-	keep_faults = tostring(mp.get_opt(mp.get_script_name().."_keep_faults") or "false")
+	keep_faults = tostring(mp.get_opt(mp.get_script_name().."_keep_faults") or "false"),
+	enable_ytdl_preload = true
 }
 local toggleFaults = ""
 for i = 1,99 do
@@ -366,7 +367,9 @@ end
 
 local enabled = true
 local function DL()
-	local enabledOpt = tostring(mp.get_opt("enable_ytdl_preload"))
+	if not enabled or not opts.enable_ytdl_preload then
+		return
+	end
 
 	if enabled == false then 
 		enabledOpt = "false"
